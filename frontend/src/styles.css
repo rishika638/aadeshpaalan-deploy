@@ -12,6 +12,27 @@ body,
 }
 
 body {
-  @apply bg-navy text-slate-100 font-sans;
+  @apply text-slate-100 font-sans;
+  background-color: #0F172A;
+  background-image: url('/bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 14, 30, 0.82);
+  backdrop-filter: blur(1px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 

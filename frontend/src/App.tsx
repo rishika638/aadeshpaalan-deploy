@@ -14,7 +14,7 @@ function AppLayout() {
   return (
     <div className="min-h-screen flex">
       {!isLogin && <Sidebar />}
-      <main className={`flex-1 p-6 ${isLogin ? "flex items-center justify-center" : ""}`}>
+      <main className={`flex-1 p-6 ${isLogin ? "flex items-center justify-center" : "overflow-y-auto"}`}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route

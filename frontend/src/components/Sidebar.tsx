@@ -8,7 +8,7 @@ function NavItem({ to, label }: { to: string; label: string }) {
       to={to}
       className={({ isActive }) =>
         [
-          "block px-3 py-2 rounded-md text-sm font-medium",
+          "block px-3 py-2 rounded-md text-sm font-medium transition-colors",
           isActive ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-900 hover:text-white"
         ].join(" ")
       }
@@ -22,35 +22,52 @@ export function Sidebar() {
   const session = useSession();
 
   return (
-    <aside className="w-72 border-r border-slate-800 bg-[#0B1222] h-screen sticky top-0 p-4 flex flex-col overflow-y-auto">
-      <div className="mb-6">
-        <div className="text-lg font-semibold tracking-tight">AadeshPaalan</div>
-        <div className="text-xs text-slate-400">Court compliance execution overlay</div>
+    <aside className="w-72 border-r border-white/10 bg-black/40 backdrop-blur-md h-screen sticky top-0 flex flex-col overflow-y-auto">
+
+      {/* ── Emblem + Branding ─────────────────────────────────────────── */}
+      <div className="flex flex-col items-center px-4 pt-6 pb-5 border-b border-slate-800/60">
+        <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-saffron/40 shadow-lg shadow-saffron/10 mb-3">
+          <img
+            src="/emblem.jpeg"
+            alt="Karnataka High Court Emblem"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="text-center">
+          <div className="text-sm font-bold tracking-wide text-slate-100">AadeshPaalan</div>
+          <div className="text-[10px] text-slate-400 mt-0.5 leading-tight">
+            High Court of Karnataka
+          </div>
+          <div className="text-[10px] text-slate-500 leading-tight">
+            Compliance Execution Overlay
+          </div>
+        </div>
       </div>
 
-      <nav className="space-y-1 flex-1">
+      {/* ── Navigation ───────────────────────────────────────────────── */}
+      <nav className="flex-1 px-3 py-4 space-y-1">
         <NavItem to="/" label="Dashboard" />
         <NavItem to="/upload" label="Upload Judgment" />
       </nav>
 
-      <div className="pt-4 border-t border-slate-800">
+      {/* ── User info ────────────────────────────────────────────────── */}
+      <div className="px-4 pb-5 pt-4 border-t border-slate-800">
         {session ? (
-          <div className="space-y-2">
-            <div className="text-xs text-slate-400">Signed in</div>
-            <div className="text-sm font-medium">{session.name}</div>
-            <div className="text-xs text-slate-400">Role: {session.role}</div>
+          <div className="space-y-1">
+            <div className="text-[10px] text-slate-500 uppercase tracking-widest">Signed in as</div>
+            <div className="text-sm font-semibold text-slate-100">{session.name}</div>
+            <div className="text-xs text-slate-400 capitalize">{session.role}</div>
             <button
-              className="w-full mt-2 px-3 py-2 rounded-md bg-slate-800 hover:bg-slate-700 text-sm"
+              className="w-full mt-3 px-3 py-2 rounded-md bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 transition-colors"
               onClick={() => setSession(null)}
             >
               Sign out
             </button>
           </div>
         ) : (
-          <div className="text-xs text-slate-400">Not signed in</div>
+          <div className="text-xs text-slate-500">Not signed in</div>
         )}
       </div>
     </aside>
   );
 }
-

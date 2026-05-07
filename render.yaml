@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aadeshpaalan-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python seed.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite+aiosqlite:///./aadeshpaalan.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: STORAGE_PATH
+        value: ./storage/judgments
+      - key: FRONTEND_URL
+        sync: false   # fill in after Vercel deploy
+      - key: LLM_API_KEY
+        sync: false   # paste your Gemini key in Render dashboard
+      - key: GROQ_API_KEY
+        sync: false

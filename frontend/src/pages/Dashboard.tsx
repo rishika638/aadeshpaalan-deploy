@@ -22,8 +22,8 @@ function StatCard({
   colorClass: string;
 }) {
   return (
-    <div className="border border-slate-800 rounded-xl bg-white text-slate-900 p-4">
-      <div className="text-xs font-semibold text-slate-600">{label}</div>
+    <div className="border border-white/10 rounded-xl bg-black/30 backdrop-blur-sm text-slate-100 p-4">
+      <div className="text-xs font-semibold text-slate-400 uppercase tracking-widest">{label}</div>
       <div className={`mt-2 text-3xl font-bold ${colorClass}`}>{count}</div>
     </div>
   );
@@ -55,14 +55,32 @@ export function Dashboard() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-end justify-between">
-        <div>
-          <div className="text-xl font-semibold">Dashboard</div>
-          <div className="text-xs text-slate-400">
-            Read-only compliance tracking overlay for CCMS-linked cases
+      {/* ── Government header banner ─────────────────────────────────── */}
+      <div className="flex items-center gap-5 p-5 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md shadow-lg shadow-black/40">
+        {/* Left: Emblem */}
+        <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-saffron/60 shadow-lg shadow-saffron/20 shrink-0">
+          <img src="/emblem.jpeg" alt="Karnataka High Court" className="w-full h-full object-cover" />
+        </div>
+
+        {/* Center: Title block */}
+        <div className="flex-1 min-w-0">
+          <div className="text-[10px] text-saffron/80 uppercase tracking-[0.25em] font-semibold mb-0.5">Government of Karnataka</div>
+          <div className="text-lg font-bold text-white tracking-wide leading-tight">High Court of Karnataka</div>
+          <div className="text-xs text-slate-300 mt-0.5 font-medium">Court Order Compliance Monitoring System</div>
+          <div className="flex items-center gap-3 mt-1.5">
+            <span className="text-[10px] text-slate-500 font-mono bg-white/5 px-2 py-0.5 rounded border border-white/10">AadeshPaalan</span>
+            <span className="text-[10px] text-slate-500 font-mono bg-white/5 px-2 py-0.5 rounded border border-white/10">Internal Use Only</span>
+            <span className="text-[10px] text-slate-500 font-mono bg-white/5 px-2 py-0.5 rounded border border-white/10">JWT Secured</span>
           </div>
         </div>
-        <div className="text-xs text-slate-400">Data is auditable and append-only</div>
+
+        {/* Right: Status */}
+        <div className="text-right shrink-0 space-y-1">
+          <div className="text-[10px] text-slate-500 uppercase tracking-widest">System Status</div>
+          <div className="text-sm text-risk-compliant font-bold">● LIVE</div>
+          <div className="text-[10px] text-slate-500">Auditable &amp; Append-Only</div>
+          <div className="text-[10px] text-slate-600 font-mono">{new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })}</div>
+        </div>
       </div>
 
       <TimelineAlert t3={t3} t0={t0} />
